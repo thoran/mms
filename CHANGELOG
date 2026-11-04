@@ -2,6 +2,14 @@
 
 ## 20261104
 
+0.8.0: + TradingIS, with MMS::TradingPrice.
+
+1. + MMS::TradingPrice: TRADING.PRICE.
+2. + test/fixtures/PUBLIC_TRADINGIS_202610290135_0000000545422686.zip: a trimmed TradingIS report.
+3. + test/reports_test.rb: TradingIS.
+4. ~ README.md: + MMS::TradingPrice; + Reports tested.
+5. ~ test/fixtures/README.md: + TradingIS.
+
 0.7.0: + MMS::DispatchRegionSum.
 
 1. + MMS::DispatchRegionSum: DISPATCH.REGIONSUM.
