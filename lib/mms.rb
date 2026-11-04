@@ -1,7 +1,7 @@
 # mms.rb
 # MMS
 
-# Description: Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records by table.
+# Description: Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, zipped or not, into records by table.
 
 require 'dsv'
 

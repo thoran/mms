@@ -17,7 +17,7 @@ Gem::Specification.new do |spec|
   spec.version = MMS::VERSION
 
   spec.summary = "Read AEMO's MMS C/I/D CSV files."
-  spec.description = "Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records by table."
+  spec.description = "Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, zipped or not, into records by table."
 
   spec.author = 'thoran'
   spec.email = 'code@thoran.com'
@@ -42,6 +42,7 @@ Gem::Specification.new do |spec|
 
   spec.dependencies = [
     ['dsv', '~> 0.12'],
+    ['rubyzip', '~> 3.0'],
   ]
 
   spec.development_dependencies = [

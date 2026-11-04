@@ -12,6 +12,7 @@ def fixture(name)
 end
 
 FIVE_MINUTE_CSV = fixture('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV')
+FIVE_MINUTE_ZIP = fixture('PUBLIC_DISPATCHIS_202610281940_0000000545378883.zip')
 
 def market_time(*parts)
   Time.new(*parts, '+10:00')

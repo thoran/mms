@@ -1,6 +1,6 @@
 # mms
 
-Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records by table.
+Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records by table. A file may be a CSV, or a zip of CSVs.
 
 The CSVs are read with `dsv`. mms does what is particular to the format: dispatching on the row type, keeping the table in force, mapping a D row to its I row's columns, and checking the trailer.
 
@@ -55,7 +55,7 @@ tables['DISPATCH.PRICE'].first['RRP']  # => "116.212"
 
 ### Reports
 
-Each CSV is a report, with its header and its row count:
+Each CSV in a source is a report, with its header and its row count. In a zip, a report is named for its entry:
 
 ```ruby
 report = MMS.reports('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV').first
@@ -81,9 +81,10 @@ price.table.version  # => 5
 
 An empty field is `""`.
 
-### Memory
+### Limits
 
-A file is read whole into memory before its first record is yielded.
+- A file is read whole into memory before its first record is yielded, and so is each CSV in a zip.
+- A zip within a zip isn't read.
 
 
 ## License

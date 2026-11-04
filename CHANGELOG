@@ -2,6 +2,15 @@
 
 ## 20261104
 
+0.3.0: + Zip: a zip of CSVs, each read as a report.
+
+1. ~ MMS::Source: + a zip, known by its signature, its CSVs named for their entries.
+2. ~ mms.gemspec, mms.rb.gemspec: + rubyzip.
+3. + test/fixtures/PUBLIC_DISPATCHIS_202610281940_0000000545378883.zip.
+4. ~ test/mms_test.rb: + zipped.
+5. ~ README.md: + a zip of CSVs; + Limits.
+6. ~ test/fixtures/README.md: + the zipped CSV.
+
 0.2.0: + MMS.reports: each CSV as a report, with its header and row count.
 
 1. + MMS.reports.

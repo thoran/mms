@@ -106,6 +106,16 @@ describe MMS do
     end
   end
 
+  describe "zipped" do
+    it "reads a zipped CSV as it reads the CSV" do
+      _(MMS.tables(FIVE_MINUTE_ZIP).transform_values{|records| records.collect(&:to_a)}).must_equal(tables.transform_values{|records| records.collect(&:to_a)})
+    end
+
+    it "names a report for its entry in the zip" do
+      _(MMS.reports(FIVE_MINUTE_ZIP).first.name).must_equal('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV')
+    end
+  end
+
   describe "a malformed file" do
     let(:lines){File.read(FIVE_MINUTE_CSV).lines}
 
