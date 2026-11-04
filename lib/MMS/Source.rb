@@ -5,13 +5,17 @@ require 'stringio'
 require 'zip'
 
 class MMS
-  # The CSVs in a source, each as a name and an IO of its text: a CSV file, a zip of them, or a zip within a zip. A zip is known by its signature, not its name.
+  # The CSVs in a source, each as a name and an IO of its text: a CSV file, a zip of them, a zip within a zip, or an IO of any of them. A zip is known by its signature, not its name.
   module Source
     ZIP_SIGNATURE = "PK\x03\x04".b
 
     class << self
-      def each(path, &block)
-        each_in(path, ::File.binread(path), &block)
+      def each(source, &block)
+        if source.respond_to?(:read)
+          each_in(source.respond_to?(:path) ? source.path : 'IO', source.read, &block)
+        else
+          each_in(source, ::File.binread(source), &block)
+        end
       end
 
       private

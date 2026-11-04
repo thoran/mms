@@ -30,6 +30,20 @@ describe MMS do
       _(MMS.each(FIVE_MINUTE_CSV)).must_be_kind_of(Enumerator)
       _(MMS.each(FIVE_MINUTE_CSV).first).must_be_kind_of(MMS::Record)
     end
+
+    it "reads an IO" do
+      _(MMS.tables(File.open(FIVE_MINUTE_CSV)).keys).must_equal(tables.keys)
+      _(MMS.tables(StringIO.new(File.binread(FIVE_MINUTE_CSV))).keys).must_equal(tables.keys)
+    end
+
+    it "names a report from an IO for its path, or as 'IO'" do
+      _(MMS.reports(File.open(FIVE_MINUTE_CSV)).first.name).must_equal(FIVE_MINUTE_CSV)
+      _(MMS.reports(StringIO.new(File.binread(FIVE_MINUTE_CSV))).first.name).must_equal('IO')
+    end
+
+    it "reads an IO of a zip" do
+      _(MMS.reports(File.open(DAILY_ZIP)).count).must_equal(2)
+    end
   end
 
   describe "a record" do

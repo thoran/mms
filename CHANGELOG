@@ -2,6 +2,12 @@
 
 ## 20261104
 
+0.5.0: + IO sources: an IO of a CSV, a zip, or a zip of zips.
+
+1. ~ MMS::Source: + an IO, named for its path where it has one, and otherwise 'IO'.
+2. ~ test/mms_test.rb: + reading an IO.
+3. ~ README.md: + IO.
+
 0.4.0: + Zip of zips: each CSV in a zip within a zip read as a report, as in the daily archives.
 
 1. ~ MMS::Source: a zip's entries read as sources in their turn.

@@ -1,6 +1,6 @@
 # mms
 
-Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records by table. A file may be a CSV, a zip of CSVs, or a zip of zips, as the daily archives are.
+Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records by table. A file may be a CSV, a zip of CSVs, or a zip of zips, as the daily archives are, given by its path or as an IO.
 
 The CSVs are read with `dsv`. mms does what is particular to the format: dispatching on the row type, keeping the table in force, mapping a D row to its I row's columns, and checking the trailer.
 
@@ -67,6 +67,17 @@ report['DISPATCH.PRICE']    # => [#<MMS::Record DISPATCH.PRICE ...>, ...]
 
 The header is read alone, without the rest of the file. Its time is market time, AEST (+10:00), which has no daylight saving.
 
+### IO
+
+A source may be an IO of anything a path may name:
+
+```ruby
+MMS.tables(File.open('PUBLIC_DISPATCHIS_20261026.zip'))
+MMS.tables(StringIO.new(text))
+```
+
+A report from an IO is named for the IO's path, where it has one, and otherwise `'IO'`.
+
 ### Records
 
 Every column is there as it was in the file:
@@ -83,7 +94,7 @@ An empty field is `""`.
 
 ### Limits
 
-- A file is read whole into memory before its first record is yielded, and so is each CSV in a zip.
+- A file or IO is read whole into memory before its first record is yielded, and so is each CSV in a zip.
 
 
 ## License
