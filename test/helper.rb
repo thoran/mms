@@ -1,0 +1,13 @@
+# test/helper.rb
+
+require 'minitest/autorun'
+
+$LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
+require 'mms'
+
+# Trimmed from NEMWEB's reports; see fixtures/README.md.
+def fixture(name)
+  File.expand_path("fixtures/#{name}", __dir__)
+end
+
+FIVE_MINUTE_CSV = fixture('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV')

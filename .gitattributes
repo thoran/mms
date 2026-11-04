@@ -1,0 +1,4 @@
+# .gitattributes
+
+# Fixtures stay byte for byte as NEMWEB publishes them, CRLF included.
+test/fixtures/** -text

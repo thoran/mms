@@ -1,0 +1,13 @@
+# mms/CHANGELOG
+
+## 20261028
+
+0.0.0: Read AEMO's MMS C/I/D CSV files into records by table.
+
+1. + MMS.each (foreach), MMS.tables (read): a CSV's records one at a time, or gathered by table.
+2. + MMS::Source: a CSV file, as its text.
+3. + MMS::Report: one CSV, read with DSV, its rows dispatched on their type.
+4. + MMS::Table: an I row's package, name, version and columns.
+5. + MMS::Record: a D row, every column by name as a String.
+6. + test/fixtures: a trimmed DispatchIS report.
+7. + .gitattributes: the fixtures kept as published, CRLF included.
