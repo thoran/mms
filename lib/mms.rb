@@ -52,3 +52,4 @@ end
 
 # The models register with MMS as they load, so they come after it.
 require_relative './MMS/DispatchPrice'
+require_relative './MMS/DispatchRegionSum'

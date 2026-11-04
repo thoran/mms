@@ -113,6 +113,20 @@ describe MMS do
     end
   end
 
+  describe MMS::DispatchRegionSum do
+    let(:region_sum){tables['DISPATCH.REGIONSUM'].first}
+
+    it "makes each DISPATCH.REGIONSUM record a DispatchRegionSum" do
+      _(tables['DISPATCH.REGIONSUM'].collect(&:class).uniq).must_equal([MMS::DispatchRegionSum])
+    end
+
+    it "types its fields" do
+      _(region_sum.region_id).must_equal('NSW1')
+      _(region_sum.total_demand).must_equal(8119.64)
+      _(region_sum.attributes[:total_demand]).must_equal(8119.64)
+    end
+  end
+
   describe "an untyped table" do
     it "passes through as an MMS::Record" do
       constraint = tables['DISPATCH.CONSTRAINT'].first

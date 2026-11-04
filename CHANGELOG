@@ -2,6 +2,12 @@
 
 ## 20261104
 
+0.7.0: + MMS::DispatchRegionSum.
+
+1. + MMS::DispatchRegionSum: DISPATCH.REGIONSUM.
+2. ~ test/mms_test.rb: + MMS::DispatchRegionSum.
+3. ~ README.md: + MMS::DispatchRegionSum.
+
 0.6.0: + Typed models: a table's columns typed by a model class, registered by the file's package and table name, with MMS::DispatchPrice.
 
 1. + MMS.registry, MMS.register, MMS.model_for: the model class for a table key, MMS::Record otherwise.

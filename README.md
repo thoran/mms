@@ -114,6 +114,7 @@ Times are market time, AEST (+10:00), which has no daylight saving. An empty fie
 | Model | Table | Written against |
 |---|---|---|
 | `MMS::DispatchPrice` | `DISPATCH.PRICE` (DISPATCHPRICE) | version 5 |
+| `MMS::DispatchRegionSum` | `DISPATCH.REGIONSUM` (DISPATCHREGIONSUM) | version 9 |
 
 A model names columns, not positions, so a later version which adds columns still reads.
 
