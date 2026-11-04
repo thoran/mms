@@ -54,3 +54,4 @@ end
 require_relative './MMS/DispatchPrice'
 require_relative './MMS/DispatchRegionSum'
 require_relative './MMS/TradingPrice'
+require_relative './MMS/DispatchUnitScada'

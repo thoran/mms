@@ -2,6 +2,14 @@
 
 ## 20261104
 
+0.9.0: + Dispatch_SCADA, with MMS::DispatchUnitScada.
+
+1. + MMS::DispatchUnitScada: DISPATCH.UNIT_SCADA.
+2. + test/fixtures/PUBLIC_DISPATCHSCADA_202610290140_0000000545423316.zip: a Dispatch_SCADA report, whole.
+3. ~ test/reports_test.rb: + Dispatch_SCADA.
+4. ~ README.md: + MMS::DispatchUnitScada; + Dispatch_SCADA under Reports tested.
+5. ~ test/fixtures/README.md: + Dispatch_SCADA.
+
 0.8.0: + TradingIS, with MMS::TradingPrice.
 
 1. + MMS::TradingPrice: TRADING.PRICE.

@@ -115,17 +115,19 @@ Times are market time, AEST (+10:00), which has no daylight saving. An empty fie
 |---|---|---|
 | `MMS::DispatchPrice` | `DISPATCH.PRICE` (DISPATCHPRICE) | version 5 |
 | `MMS::DispatchRegionSum` | `DISPATCH.REGIONSUM` (DISPATCHREGIONSUM) | version 9 |
+| `MMS::DispatchUnitScada` | `DISPATCH.UNIT_SCADA` (DISPATCH_UNIT_SCADA) | version 1 |
 | `MMS::TradingPrice` | `TRADING.PRICE` (TRADINGPRICE) | version 3 |
 
 A model names columns, not positions, so a later version which adds columns still reads.
 
 ### Reports tested
 
-Each is tested against a trimmed copy of a published file.
+Each is tested against a published file, most of them trimmed.
 
 | Report | Tables |
 |---|---|
 | DispatchIS | `DISPATCH.CASE_SOLUTION`, `DISPATCH.LOCAL_PRICE`, `DISPATCH.PRICE`, `DISPATCH.REGIONSUM`, `DISPATCH.INTERCONNECTORRES`, `DISPATCH.CONSTRAINT`, `DISPATCH.INTERCONNECTION` |
+| Dispatch_SCADA | `DISPATCH.UNIT_SCADA` |
 | TradingIS | `TRADING.INTERCONNECTORRES`, `TRADING.PRICE` |
 
 ### Limits
