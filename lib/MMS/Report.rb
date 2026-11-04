@@ -6,7 +6,11 @@ require 'dsv'
 class MMS
   # One CSV: a C header row, then per table an I row and its D rows, then a C trailer counting every row, itself included. The one piece of state is the table in force, set by each I row.
   class Report
+    include Enumerable
+
     TRAILER = 'END OF REPORT'
+
+    attr_reader :name
 
     # Each D row as a record of the table in force. The trailer's count is checked once the last row is read, so a truncated file raises after yielding what it held.
     def each(&block)
@@ -14,12 +18,38 @@ class MMS
       @table, @rows_read, @trailer_count = nil, 0, nil
       DSV.each(@io, as_array: true){|fields| dispatch(fields, &block)}
       check_trailer
+      @row_count = @rows_read
+    end
+
+    # The first row, read alone, so that asking for it doesn't read the rest.
+    def header
+      @header ||= (
+        @io.rewind
+        line = @io.gets
+        @io.rewind
+        Header.new(DSV.parse_line(line))
+      )
+    end
+
+    # The rows in the file, as the trailer counts them, once they have all been read.
+    def row_count
+      tables unless @row_count
+      @row_count
+    end
+
+    # The report's records, under each table's key.
+    def tables
+      @tables ||= each_with_object({}){|record, tables| (tables[record.table.key] ||= []) << record}
+    end
+
+    def [](key)
+      tables[key]
     end
 
     private
 
-    def initialize(io)
-      @io = io
+    def initialize(name, io)
+      @name, @io = name, io
     end
 
     def dispatch(fields)

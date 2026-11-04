@@ -53,6 +53,20 @@ tables.keys  # => ["DISPATCH.CASE_SOLUTION", "DISPATCH.LOCAL_PRICE", "DISPATCH.P
 tables['DISPATCH.PRICE'].first['RRP']  # => "116.212"
 ```
 
+### Reports
+
+Each CSV is a report, with its header and its row count:
+
+```ruby
+report = MMS.reports('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV').first
+report.header.report        # => "DISPATCHIS"
+report.header.published_at  # => 2026-10-28 19:35:06 +1000
+report.row_count            # => 28
+report['DISPATCH.PRICE']    # => [#<MMS::Record DISPATCH.PRICE ...>, ...]
+```
+
+The header is read alone, without the rest of the file. Its time is market time, AEST (+10:00), which has no daylight saving.
+
 ### Records
 
 Every column is there as it was in the file:

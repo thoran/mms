@@ -2,3 +2,4 @@
 
 1. Fetching from NEMWEB, with http.rb, here or in a gem of its own.
 2. Encoding: text is taken as UTF-8, NEMWEB's files having been ASCII so far.
+3. The header's last two fields: what they are.

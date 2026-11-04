@@ -2,6 +2,17 @@
 
 ## 20261104
 
+0.2.0: + MMS.reports: each CSV as a report, with its header and row count.
+
+1. + MMS.reports.
+2. ~ MMS::Report: + Enumerable; + #name, #header, #row_count, #tables, #[].
+3. + MMS::Header: the first C row.
+4. + MMS::Types.time: market time, AEST.
+5. ~ MMS::Source: each CSV named, as its path.
+6. ~ test/mms_test.rb: + MMS::Report.
+7. ~ README.md: + Reports.
+8. ~ TODO: + the header's last two fields.
+
 0.1.0: + Format checks: the trailer's row count, the table in force, and the row type.
 
 1. + MMS::FormatError, MMS::RowCountMismatch.

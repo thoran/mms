@@ -67,6 +67,45 @@ describe MMS do
     end
   end
 
+  describe MMS::Report do
+    let(:report){MMS.reports(FIVE_MINUTE_CSV).first}
+
+    it "reads the header from the first C row" do
+      _(report.header.system).must_equal('NEMP.WORLD')
+      _(report.header.report).must_equal('DISPATCHIS')
+      _(report.header.from).must_equal('AEMO')
+      _(report.header.to).must_equal('PUBLIC')
+      _(report.header.published_at).must_equal(market_time(2026, 10, 28, 19, 35, 6))
+      _(report.header.id).must_equal('0000000545378883')
+    end
+
+    it "reads times as market time, AEST" do
+      _(report.header.published_at.utc_offset).must_equal(36000)
+    end
+
+    it "counts every row, as the trailer does" do
+      _(report.row_count).must_equal(28)
+    end
+
+    it "counts every row even after reading only the header" do
+      report.header
+      _(report.row_count).must_equal(28)
+    end
+
+    it "gathers its records by table" do
+      _(report['DISPATCH.PRICE'].size).must_equal(5)
+      _(report.tables.keys).must_equal(tables.keys)
+    end
+
+    it "is named for its file" do
+      _(report.name).must_equal(FIVE_MINUTE_CSV)
+    end
+
+    it "returns an Enumerator without a block" do
+      _(MMS.reports(FIVE_MINUTE_CSV)).must_be_kind_of(Enumerator)
+    end
+  end
+
   describe "a malformed file" do
     let(:lines){File.read(FIVE_MINUTE_CSV).lines}
 
