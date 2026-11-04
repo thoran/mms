@@ -1,5 +1,17 @@
 # mms/CHANGELOG
 
+## 20261210
+
+0.10.1: + PredispatchIS, untyped.
+
+1. + test/fixtures/PUBLIC_PREDISPATCHIS_202610290200_20261029013208.zip: a trimmed PredispatchIS report.
+2. ~ test/reports_test.rb: + PredispatchIS.
+3. ~ test/helper.rb: + PREDISPATCHIS_ZIP
+4. ~ README.md: + PredispatchIS under Reports tested.
+5. ~ test/fixtures/README.md: + PredispatchIS.
+6. ~ TODO: Dropping the require of dsv from lib/mms.rb is listed.
+7. ~ MMS::VERSION: /0.10.0/0.10.1/
+
 ## 20261104
 
 0.10.0: + P5MIN, untyped.

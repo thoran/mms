@@ -112,3 +112,32 @@ describe "P5MIN" do
     _(report['P5MIN.CONSTRAINTSOLUTION'].first['DUID']).must_equal('')
   end
 end
+
+describe "PredispatchIS" do
+  let(:report){MMS.reports(PREDISPATCHIS_ZIP).first}
+
+  it "reads every table, with its version" do
+    _(report.tables.transform_values{|records| records.first.table.version}).must_equal('PREDISPATCH.CASE_SOLUTION' => 1, 'PREDISPATCH.LOCAL_PRICE' => 1, 'PREDISPATCH.REGION_PRICES' => 2, 'PREDISPATCH.REGION_SOLUTION' => 9, 'PREDISPATCH.INTERCONNECTOR_SOLN' => 3, 'PREDISPATCH.CONSTRAINT_SOLUTION' => 5)
+  end
+
+  it "counts every row, as the trailer does" do
+    _(report.row_count).must_equal(19)
+  end
+
+  it "reads the header" do
+    _(report.header.report).must_equal('PREDISPATCHIS')
+    _(report.header.published_at).must_equal(market_time(2026, 10, 29, 1, 32, 8))
+  end
+
+  it "leaves every table untyped" do
+    _(report.tables.values.flatten.collect(&:class).uniq).must_equal([MMS::Record])
+  end
+
+  it "keeps a field as it was published, leading zero included" do
+    price = report['PREDISPATCH.REGION_PRICES'].first
+    _(price['PERIODID']).must_equal('01')
+    _(MMS::Types.integer(price['PERIODID'])).must_equal(1)
+    _(price['RRP']).must_equal('113.01446')
+    _(MMS::Types.time(price['DATETIME'])).must_equal(market_time(2026, 10, 29, 2, 0, 0))
+  end
+end
