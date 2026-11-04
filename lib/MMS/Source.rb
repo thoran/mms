@@ -5,7 +5,7 @@ require 'stringio'
 require 'zip'
 
 class MMS
-  # The CSVs in a source, each as a name and an IO of its text: a CSV file, or a zip of them. A zip is known by its signature, not its name.
+  # The CSVs in a source, each as a name and an IO of its text: a CSV file, a zip of them, or a zip within a zip. A zip is known by its signature, not its name.
   module Source
     ZIP_SIGNATURE = "PK\x03\x04".b
 
@@ -24,10 +24,10 @@ class MMS
         end
       end
 
-      def each_entry(data)
+      def each_entry(data, &block)
         Zip::File.open_buffer(StringIO.new(data)) do |zip|
           zip.each do |entry|
-            yield entry.name, text(entry.get_input_stream.read) if entry.file?
+            each_in(entry.name, entry.get_input_stream.read, &block) if entry.file?
           end
         end
       end

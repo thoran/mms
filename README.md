@@ -1,6 +1,6 @@
 # mms
 
-Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records by table. A file may be a CSV, or a zip of CSVs.
+Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records by table. A file may be a CSV, a zip of CSVs, or a zip of zips, as the daily archives are.
 
 The CSVs are read with `dsv`. mms does what is particular to the format: dispatching on the row type, keeping the table in force, mapping a D row to its I row's columns, and checking the trailer.
 
@@ -84,7 +84,6 @@ An empty field is `""`.
 ### Limits
 
 - A file is read whole into memory before its first record is yielded, and so is each CSV in a zip.
-- A zip within a zip isn't read.
 
 
 ## License

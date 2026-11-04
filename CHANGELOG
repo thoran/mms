@@ -2,6 +2,14 @@
 
 ## 20261104
 
+0.4.0: + Zip of zips: each CSV in a zip within a zip read as a report, as in the daily archives.
+
+1. ~ MMS::Source: a zip's entries read as sources in their turn.
+2. + test/fixtures/PUBLIC_DISPATCHIS_20261026_trimmed.zip.
+3. ~ test/mms_test.rb: + a zip of zips.
+4. ~ README.md: + a zip of zips.
+5. ~ test/fixtures/README.md: + the zip of zips.
+
 0.3.0: + Zip: a zip of CSVs, each read as a report.
 
 1. ~ MMS::Source: + a zip, known by its signature, its CSVs named for their entries.

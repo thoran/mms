@@ -114,6 +114,16 @@ describe MMS do
     it "names a report for its entry in the zip" do
       _(MMS.reports(FIVE_MINUTE_ZIP).first.name).must_equal('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV')
     end
+
+    it "reads each CSV in a zip of zips as a report" do
+      _(MMS.reports(DAILY_ZIP).collect{|report| report.header.published_at}).must_equal([market_time(2026, 10, 26, 0, 0, 5), market_time(2026, 10, 26, 0, 5, 6)])
+    end
+
+    it "gathers a table across the reports in a zip of zips" do
+      prices = MMS.tables(DAILY_ZIP)['DISPATCH.PRICE']
+      _(prices.size).must_equal(10)
+      _(prices.collect{|price| price['SETTLEMENTDATE']}.uniq).must_equal(['2026/10/26 00:05:00', '2026/10/26 00:10:00'])
+    end
   end
 
   describe "a malformed file" do
