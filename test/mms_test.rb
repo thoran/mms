@@ -75,9 +75,49 @@ describe MMS do
       _(tables['DISPATCH.CASE_SOLUTION'].first.to_a.last).must_equal('')
     end
 
-    it "is an MMS::Record, whatever its table" do
-      _(tables.values.flatten.collect(&:class).uniq).must_equal([MMS::Record])
-      _(tables['DISPATCH.CONSTRAINT'].first['CONSTRAINTID']).must_equal('C_N_NESBESS_200_G')
+  end
+
+  describe "a typed table" do
+    it "makes its records instances of its model" do
+      _(prices.collect(&:class).uniq).must_equal([MMS::DispatchPrice])
+    end
+
+    it "types its named fields" do
+      _(nsw1_price.region_id).must_equal('NSW1')
+      _(nsw1_price.rrp).must_equal(116.212)
+      _(nsw1_price.run_no).must_equal(1)
+      _(nsw1_price.dispatch_interval).must_equal(20261028188)
+      _(nsw1_price.price_status).must_equal('FIRM')
+    end
+
+    it "reads times as market time, AEST" do
+      _(nsw1_price.settlement_date).must_equal(market_time(2026, 10, 28, 19, 40, 0))
+      _(nsw1_price.settlement_date.utc_offset).must_equal(36000)
+    end
+
+    it "reads an empty field as nil" do
+      _(MMS::Types.cast(:float, '')).must_be_nil
+    end
+
+    it "lists its typed fields as attributes" do
+      _(nsw1_price.attributes).must_include(:rrp)
+      _(nsw1_price.attributes[:rrp]).must_equal(116.212)
+    end
+
+    it "gathers its records from a source" do
+      _(MMS::DispatchPrice.all(FIVE_MINUTE_CSV).collect(&:region_id)).must_equal(['NSW1', 'QLD1', 'SA1', 'TAS1', 'VIC1'])
+    end
+
+    it "gathers its records across the reports in a zip of zips" do
+      _(MMS::DispatchPrice.all(DAILY_ZIP).collect(&:settlement_date).uniq).must_equal([market_time(2026, 10, 26, 0, 5, 0), market_time(2026, 10, 26, 0, 10, 0)])
+    end
+  end
+
+  describe "an untyped table" do
+    it "passes through as an MMS::Record" do
+      constraint = tables['DISPATCH.CONSTRAINT'].first
+      _(constraint.class).must_equal(MMS::Record)
+      _(constraint['CONSTRAINTID']).must_equal('C_N_NESBESS_200_G')
     end
   end
 

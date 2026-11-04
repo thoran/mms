@@ -2,6 +2,17 @@
 
 ## 20261104
 
+0.6.0: + Typed models: a table's columns typed by a model class, registered by the file's package and table name, with MMS::DispatchPrice.
+
+1. + MMS.registry, MMS.register, MMS.model_for: the model class for a table key, MMS::Record otherwise.
+2. ~ MMS::Record: + .table, .field, .fields, .all; + #attributes; #inspect shows a model's typed fields.
+3. ~ MMS::Table: + #model; its records are instances of it.
+4. ~ MMS::Types: + .cast, .string, .integer, .float; an empty field is nil.
+5. + MMS::DispatchPrice: DISPATCH.PRICE.
+6. ~ test/mms_test.rb: + a typed table; + an untyped table.
+7. ~ README.md: + typed readers; + Models.
+8. ~ TODO: + more models; + BigDecimal prices.
+
 0.5.0: + IO sources: an IO of a CSV, a zip, or a zip of zips.
 
 1. ~ MMS::Source: + an IO, named for its path where it has one, and otherwise 'IO'.

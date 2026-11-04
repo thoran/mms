@@ -1,8 +1,8 @@
 # mms
 
-Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records by table. A file may be a CSV, a zip of CSVs, or a zip of zips, as the daily archives are, given by its path or as an IO.
+Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records typed by table. A file may be a CSV, a zip of CSVs, or a zip of zips, as the daily archives are, given by its path or as an IO.
 
-The CSVs are read with `dsv`. mms does what is particular to the format: dispatching on the row type, keeping the table in force, mapping a D row to its I row's columns, and checking the trailer.
+The CSVs are read with `dsv`. mms does what is particular to the format: dispatching on the row type, keeping the table in force, mapping a D row to its I row's columns, typing, and checking the trailer.
 
 
 ## Installation
@@ -33,7 +33,7 @@ Every record in a CSV, one at a time:
 require 'mms'
 
 MMS.each('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV') do |record|
-  puts "#{record['REGIONID']} #{record['RRP']}" if record.table.key == 'DISPATCH.PRICE'
+  puts "#{record.region_id} #{record.rrp}" if record.is_a?(MMS::DispatchPrice)
 end
 ```
 
@@ -50,7 +50,13 @@ A D row before any I row, a D row of a table other than the one in force, and a 
 ```ruby
 tables = MMS.tables('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV')
 tables.keys  # => ["DISPATCH.CASE_SOLUTION", "DISPATCH.LOCAL_PRICE", "DISPATCH.PRICE", ...]
-tables['DISPATCH.PRICE'].first['RRP']  # => "116.212"
+tables['DISPATCH.PRICE'].first.rrp  # => 116.212
+```
+
+A model gathers its own table:
+
+```ruby
+MMS::DispatchPrice.all('PUBLIC_DISPATCHIS_20261026.zip')
 ```
 
 ### Reports
@@ -62,10 +68,10 @@ report = MMS.reports('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV').firs
 report.header.report        # => "DISPATCHIS"
 report.header.published_at  # => 2026-10-28 19:35:06 +1000
 report.row_count            # => 28
-report['DISPATCH.PRICE']    # => [#<MMS::Record DISPATCH.PRICE ...>, ...]
+report['DISPATCH.PRICE']    # => [#<MMS::DispatchPrice DISPATCH.PRICE ...>, ...]
 ```
 
-The header is read alone, without the rest of the file. Its time is market time, AEST (+10:00), which has no daylight saving.
+The header is read alone, without the rest of the file.
 
 ### IO
 
@@ -80,17 +86,36 @@ A report from an IO is named for the IO's path, where it has one, and otherwise 
 
 ### Records
 
-Every column is there as it was in the file:
+A table with a model has readers for the columns it names, typed:
 
 ```ruby
-price['RRP']    # => "116.212"
-price.to_h      # => {"SETTLEMENTDATE" => "2026/10/28 19:40:00", ...}
-price.to_a      # => ["2026/10/28 19:40:00", "1", "NSW1", ...]
-price.table.key      # => "DISPATCH.PRICE"
-price.table.version  # => 5
+price.settlement_date  # => 2026-10-28 19:40:00 +1000
+price.region_id        # => "NSW1"
+price.rrp              # => 116.212
+price.attributes       # => {settlement_date: ..., run_no: 1, region_id: "NSW1", ...}
 ```
 
-An empty field is `""`.
+Every column, named or not, is there as it was in the file:
+
+```ruby
+price['RAISE6SECRRP']  # => "0.02"
+price.to_h             # => {"SETTLEMENTDATE" => "2026/10/28 19:40:00", ...}
+price.to_a             # => ["2026/10/28 19:40:00", "1", "NSW1", ...]
+price.table.key        # => "DISPATCH.PRICE"
+price.table.version    # => 5
+```
+
+Any table without a model is read the same way, as an `MMS::Record`.
+
+Times are market time, AEST (+10:00), which has no daylight saving. An empty field is `nil` through a typed reader and `""` raw.
+
+### Models
+
+| Model | Table | Written against |
+|---|---|---|
+| `MMS::DispatchPrice` | `DISPATCH.PRICE` (DISPATCHPRICE) | version 5 |
+
+A model names columns, not positions, so a later version which adds columns still reads.
 
 ### Limits
 

@@ -1,7 +1,7 @@
 # mms.rb
 # MMS
 
-# Description: Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, zipped or not, into records by table.
+# Description: Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, zipped or not, into records typed by table.
 
 require 'dsv'
 
@@ -16,6 +16,19 @@ require_relative './MMS/Source'
 
 class MMS
   class << self
+    # The model class for each table key which has one; any other table's rows are MMS::Records.
+    def registry
+      @registry ||= {}
+    end
+
+    def register(key, model)
+      registry[key] = model
+    end
+
+    def model_for(key)
+      registry.fetch(key, Record)
+    end
+
     # One report per CSV in the source.
     def reports(source)
       return to_enum(:reports, source) unless block_given?
@@ -36,3 +49,6 @@ class MMS
     alias_method :read, :tables
   end
 end
+
+# The models register with MMS as they load, so they come after it.
+require_relative './MMS/DispatchPrice'
