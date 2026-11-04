@@ -6,6 +6,7 @@
 require 'dsv'
 
 require_relative './MMS/VERSION'
+require_relative './MMS/FormatError'
 require_relative './MMS/Table'
 require_relative './MMS/Record'
 require_relative './MMS/Report'

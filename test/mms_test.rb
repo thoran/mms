@@ -66,4 +66,51 @@ describe MMS do
       _(tables['DISPATCH.CONSTRAINT'].first['CONSTRAINTID']).must_equal('C_N_NESBESS_200_G')
     end
   end
+
+  describe "a malformed file" do
+    let(:lines){File.read(FIVE_MINUTE_CSV).lines}
+
+    def with_file(text)
+      Dir.mktmpdir do |directory|
+        path = File.join(directory, 'malformed.CSV')
+        File.binwrite(path, text)
+        yield path
+      end
+    end
+
+    def read(text)
+      with_file(text){|path| MMS.tables(path)}
+    end
+
+    it "raises RowCountMismatch where the trailer's count is not the rows read" do
+      error = _{read(lines[0..-2].join + "C,\"END OF REPORT\",29\r\n")}.must_raise(MMS::RowCountMismatch)
+      _(error.expected).must_equal(29)
+      _(error.actual).must_equal(28)
+    end
+
+    it "raises FormatError where there is no trailer" do
+      _{read(lines[0..-2].join)}.must_raise(MMS::FormatError)
+    end
+
+    it "yields the records it held before raising for a missing trailer" do
+      yielded = []
+      with_file(lines[0..-2].join) do |path|
+        _{MMS.each(path){|record| yielded << record}}.must_raise(MMS::FormatError)
+      end
+      _(yielded.size).must_equal(19)
+    end
+
+    it "raises FormatError for a D row with no I row before it" do
+      error = _{read(lines[0] + lines[2] + lines[-1])}.must_raise(MMS::FormatError)
+      _(error.line).must_equal(2)
+    end
+
+    it "raises FormatError for a D row of a table other than the one in force" do
+      _{read(lines[0..1].join + lines[4] + lines[-1])}.must_raise(MMS::FormatError)
+    end
+
+    it "raises FormatError for an unknown row type" do
+      _{read(lines[0] + "X,1,2\r\n" + lines[-1])}.must_raise(MMS::FormatError)
+    end
+  end
 end

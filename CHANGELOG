@@ -1,5 +1,14 @@
 # mms/CHANGELOG
 
+## 20261104
+
+0.1.0: + Format checks: the trailer's row count, the table in force, and the row type.
+
+1. + MMS::FormatError, MMS::RowCountMismatch.
+2. ~ MMS::Report#each: + the trailer's count checked against the rows read; + a D row checked against the table in force; + a row of an unknown type raises.
+3. ~ test/mms_test.rb: + a malformed file.
+4. ~ README.md: + Checks.
+
 ## 20261028
 
 0.0.0: Read AEMO's MMS C/I/D CSV files into records by table.

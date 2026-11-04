@@ -2,7 +2,7 @@
 
 Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, into records by table.
 
-The CSVs are read with `dsv`. mms does what is particular to the format: dispatching on the row type, keeping the table in force, and mapping a D row to its I row's columns.
+The CSVs are read with `dsv`. mms does what is particular to the format: dispatching on the row type, keeping the table in force, mapping a D row to its I row's columns, and checking the trailer.
 
 
 ## Installation
@@ -39,6 +39,12 @@ end
 
 Without a block it's an Enumerator.
 
+### Checks
+
+The trailer is checked once a file's last row is read, so a truncated file raises `MMS::RowCountMismatch`, or `MMS::FormatError` where there is no trailer, after yielding the records it held.
+
+A D row before any I row, a D row of a table other than the one in force, and a row of any type but C, I or D raise `MMS::FormatError`. Its `line` is the row at which that was found.
+
 ### The whole file
 
 ```ruby
@@ -61,10 +67,9 @@ price.table.version  # => 5
 
 An empty field is `""`.
 
-### Limits
+### Memory
 
-- A file is read whole into memory before its first record is yielded.
-- A file is expected to keep to the format. A D row before any I row, a row of another type, and a trailer whose count is wrong aren't checked for.
+A file is read whole into memory before its first record is yielded.
 
 
 ## License
