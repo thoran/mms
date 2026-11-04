@@ -79,3 +79,36 @@ describe "Dispatch_SCADA" do
     _(MMS::DispatchUnitScada.all(DISPATCHSCADA_ZIP).collect(&:duid).first(3)).must_equal(['BARCSF1', 'BUTLERSG', 'BWTR1'])
   end
 end
+
+describe "P5MIN" do
+  let(:report){MMS.reports(P5MIN_ZIP).first}
+
+  it "reads every table, with its version" do
+    _(report.tables.transform_values{|records| records.first.table.version}).must_equal('P5MIN.CASESOLUTION' => 2, 'P5MIN.LOCAL_PRICE' => 1, 'P5MIN.REGIONSOLUTION' => 10, 'P5MIN.INTERCONNECTORSOLN' => 4, 'P5MIN.CONSTRAINTSOLUTION' => 6)
+  end
+
+  it "counts every row, as the trailer does" do
+    _(report.row_count).must_equal(16)
+  end
+
+  it "reads the header" do
+    _(report.header.report).must_equal('P5MIN')
+    _(report.header.published_at).must_equal(market_time(2026, 10, 29, 1, 35, 34))
+    _(report.header.id).must_equal('0000000545423366')
+  end
+
+  it "leaves every table untyped" do
+    _(report.tables.values.flatten.collect(&:class).uniq).must_equal([MMS::Record])
+  end
+
+  it "has every column by name" do
+    region = report['P5MIN.REGIONSOLUTION'].last
+    _(region['REGIONID']).must_equal('NSW1')
+    _(region['RRP']).must_equal('124.89')
+    _(MMS::Types.time(region['INTERVAL_DATETIME'])).must_equal(market_time(2026, 10, 29, 1, 45, 0))
+  end
+
+  it "keeps an empty field" do
+    _(report['P5MIN.CONSTRAINTSOLUTION'].first['DUID']).must_equal('')
+  end
+end

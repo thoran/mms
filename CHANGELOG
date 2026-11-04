@@ -2,6 +2,13 @@
 
 ## 20261104
 
+0.10.0: + P5MIN, untyped.
+
+1. + test/fixtures/PUBLIC_P5MIN_202610290140_20261029013534.zip: a trimmed P5MIN report.
+2. ~ test/reports_test.rb: + P5MIN.
+3. ~ README.md: + P5MIN under Reports tested.
+4. ~ test/fixtures/README.md: + P5MIN.
+
 0.9.0: + Dispatch_SCADA, with MMS::DispatchUnitScada.
 
 1. + MMS::DispatchUnitScada: DISPATCH.UNIT_SCADA.
