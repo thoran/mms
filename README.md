@@ -113,6 +113,7 @@ Times are market time, AEST (+10:00), which has no daylight saving. An empty fie
 
 | Model | Table | Written against |
 |---|---|---|
+| `MMS::DispatchLoad` | `DISPATCH.UNIT_SOLUTION` (DISPATCHLOAD) | version 6 |
 | `MMS::DispatchPrice` | `DISPATCH.PRICE` (DISPATCHPRICE) | version 5 |
 | `MMS::DispatchRegionSum` | `DISPATCH.REGIONSUM` (DISPATCHREGIONSUM) | version 9 |
 | `MMS::DispatchUnitScada` | `DISPATCH.UNIT_SCADA` (DISPATCH_UNIT_SCADA) | version 1 |
@@ -127,6 +128,7 @@ Each is tested against a published file, most of them trimmed.
 | Report | Tables |
 |---|---|
 | DispatchIS | `DISPATCH.CASE_SOLUTION`, `DISPATCH.LOCAL_PRICE`, `DISPATCH.PRICE`, `DISPATCH.REGIONSUM`, `DISPATCH.INTERCONNECTORRES`, `DISPATCH.CONSTRAINT`, `DISPATCH.INTERCONNECTION` |
+| DISPATCHLOAD, monthly archive | `DISPATCH.UNIT_SOLUTION` |
 | Dispatch_SCADA | `DISPATCH.UNIT_SCADA` |
 | P5MIN | `P5MIN.CASESOLUTION`, `P5MIN.LOCAL_PRICE`, `P5MIN.REGIONSOLUTION`, `P5MIN.INTERCONNECTORSOLN`, `P5MIN.CONSTRAINTSOLUTION` |
 | PredispatchIS | `PREDISPATCH.CASE_SOLUTION`, `PREDISPATCH.LOCAL_PRICE`, `PREDISPATCH.REGION_PRICES`, `PREDISPATCH.REGION_SOLUTION`, `PREDISPATCH.INTERCONNECTOR_SOLN`, `PREDISPATCH.CONSTRAINT_SOLUTION` |
@@ -135,6 +137,7 @@ Each is tested against a published file, most of them trimmed.
 ### Limits
 
 - A file or IO is read whole into memory before its first record is yielded, and so is each CSV in a zip. Streaming waits until a file to be read is too large to read whole.
+- Reading September 2026's DISPATCHLOAD monthly archive, 1.1 GB of CSV in 4.9 million rows, took 19 minutes and peaked at 18 GB.
 
 
 ## License

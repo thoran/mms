@@ -141,3 +141,61 @@ describe "PredispatchIS" do
     _(MMS::Types.time(price['DATETIME'])).must_equal(market_time(2026, 10, 29, 2, 0, 0))
   end
 end
+
+describe "DISPATCHLOAD monthly archive" do
+  let(:report){MMS.reports(DISPATCHLOAD_ZIP).first}
+  let(:loads){report['DISPATCH.UNIT_SOLUTION']}
+  let(:battery){loads.detect{|load| load.duid == 'ADPBA1'}}
+  let(:wind_farm){loads.detect{|load| load.duid == 'ARWF1'}}
+
+  it "reads its one table, with its version" do
+    _(report.tables.keys).must_equal(['DISPATCH.UNIT_SOLUTION'])
+    _(loads.first.table.version).must_equal(6)
+  end
+
+  it "counts every row, as the trailer does" do
+    _(report.row_count).must_equal(13)
+    _(loads.size).must_equal(10)
+  end
+
+  it "reads the header" do
+    _(report.header.report).must_equal('DVD_DISPATCHLOAD')
+    _(report.header.published_at).must_equal(market_time(2026, 10, 9, 15, 29, 11))
+    _(report.header.id).must_equal('001791523751000')
+  end
+
+  it "reads the columns without the line ending, the header ending in LF and every other row in CRLF" do
+    _(loads.first.table.columns.last).must_equal('ELEMENT_CAP')
+    _(loads.first['ELEMENT_CAP']).must_equal('')
+  end
+
+  it "makes each DISPATCH.UNIT_SOLUTION record a DispatchLoad" do
+    _(loads.collect(&:class).uniq).must_equal([MMS::DispatchLoad])
+  end
+
+  it "types a DispatchLoad's fields" do
+    _(battery.settlement_date).must_equal(market_time(2026, 9, 1, 0, 5, 0))
+    _(battery.run_no).must_equal(1)
+    _(battery.dispatch_interval).must_equal(20260831241)
+    _(battery.connection_point_id).must_equal('SMVE14')
+    _(battery.agc_status).must_equal(1)
+    _(battery.initial_mw).must_equal(0.006)
+    _(battery.total_cleared).must_equal(0.0)
+    _(battery.ramp_up_rate).must_equal(93.12)
+    _(battery.availability).must_equal(6.0)
+    _(battery.initial_energy_storage).must_equal(0.648)
+    _(battery.energy_storage).must_equal(0.64773)
+    _(battery.last_changed).must_equal(market_time(2026, 9, 1, 0, 0, 7))
+    _(battery['RAISEREGAVAILABILITY']).must_equal('7.75999')
+  end
+
+  it "reads an empty field as nil through a typed reader" do
+    _(wind_farm.uigf).must_equal(81.8317)
+    _(wind_farm.energy_storage).must_be_nil
+    _(wind_farm['ENERGY_STORAGE']).must_equal('')
+  end
+
+  it "gathers DispatchLoads from a source" do
+    _(MMS::DispatchLoad.all(DISPATCHLOAD_ZIP).collect(&:duid).first(3)).must_equal(['ADPBA1', 'ADPPV1', 'AGLHAL'])
+  end
+end

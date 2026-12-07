@@ -2,7 +2,18 @@
 
 ## 20261210
 
-0.10.3: + PROPOSED.md.
+0.11.0: + MMS::DispatchLoad
+
+1. + MMS::DispatchLoad: DISPATCH.UNIT_SOLUTION, the Data Model's DISPATCHLOAD.
+2. + test/fixtures/PUBLIC_ARCHIVE#DISPATCHLOAD#FILE01#202609010000.zip: The first ten D rows of September 2026's DISPATCHLOAD monthly archive.
+3. ~ test/reports_test.rb: + tests for the DISPATCHLOAD monthly archive, its header row ending in LF and every other row in CRLF
+4. ~ test/helper.rb: + DISPATCHLOAD_ZIP
+5. ~ README.md: MMS::DispatchLoad is among the models, and the DISPATCHLOAD monthly archive among the reports tested. Limits gives what reading a whole month of it took.
+6. ~ test/fixtures/README.md: The DISPATCHLOAD fixture is described.
+7. ~ CHANGELOG: The lines of glyphs in earlier entries no longer end in a full stop.
+8. ~ MMS::VERSION: /0.10.3/0.11.0/
+
+0.10.3: + PROPOSED.md
 
 1. + PROPOSED.md: How streaming might go, and raising the dsv requirement.
 2. ~ README.md: /Streaming/One at a time/, MMS.each reading the whole file first. Limits says that streaming waits until a file to be read is too large to read whole.
@@ -39,7 +50,7 @@
 
 0.9.0: + MMS::DispatchUnitScada, with Dispatch_SCADA tested.
 
-1. + MMS::DispatchUnitScada: DISPATCH.UNIT_SCADA.
+1. + MMS::DispatchUnitScada: DISPATCH.UNIT_SCADA
 2. + test/fixtures/PUBLIC_DISPATCHSCADA_202610290140_0000000545423316.zip: A Dispatch_SCADA report, whole.
 3. ~ test/reports_test.rb: + tests for Dispatch_SCADA
 4. ~ test/helper.rb: + DISPATCHSCADA_ZIP
@@ -49,7 +60,7 @@
 
 0.8.0: + MMS::TradingPrice, with TradingIS tested.
 
-1. + MMS::TradingPrice: TRADING.PRICE.
+1. + MMS::TradingPrice: TRADING.PRICE
 2. + test/fixtures/PUBLIC_TRADINGIS_202610290135_0000000545422686.zip: A trimmed TradingIS report.
 3. + test/reports_test.rb: Tests for TradingIS.
 4. ~ test/helper.rb: + TRADINGIS_ZIP
@@ -57,9 +68,9 @@
 6. ~ test/fixtures/README.md: The TradingIS fixture is described.
 7. ~ MMS::VERSION: /0.7.0/0.8.0/
 
-0.7.0: + MMS::DispatchRegionSum.
+0.7.0: + MMS::DispatchRegionSum
 
-1. + MMS::DispatchRegionSum: DISPATCH.REGIONSUM.
+1. + MMS::DispatchRegionSum: DISPATCH.REGIONSUM
 2. ~ test/mms_test.rb: + tests for MMS::DispatchRegionSum
 3. ~ README.md: MMS::DispatchRegionSum is among the models.
 4. ~ MMS::VERSION: /0.6.0/0.7.0/
@@ -70,7 +81,7 @@
 2. ~ MMS::Record: + .table, .field, .fields, .all; + #attributes; #inspect shows a model's typed fields.
 3. ~ MMS::Table: + #model; its records are instances of it.
 4. ~ MMS::Types: + .cast, .string, .integer, .float; an empty field is nil.
-5. + MMS::DispatchPrice: DISPATCH.PRICE.
+5. + MMS::DispatchPrice: DISPATCH.PRICE
 6. ~ mms.gemspec, mms.rb.gemspec: Their description says the records are typed.
 7. ~ test/mms_test.rb: + tests for a typed table and an untyped table
 8. ~ README.md: + Models. A model's typed readers are described.
