@@ -8,7 +8,7 @@ describe "TradingIS" do
   let(:sa1_price){prices.first}
 
   it "reads every table, with its version" do
-    _(report.tables.transform_values{|records| [records.first.table.version, records.size]}).must_equal('TRADING.INTERCONNECTORRES' => [2, 2], 'TRADING.PRICE' => [3, 5])
+    _(report.tables.transform_values{|records| [records.first.table.version, records.size]}).must_equal({'TRADING.INTERCONNECTORRES' => [2, 2], 'TRADING.PRICE' => [3, 5]})
   end
 
   it "counts every row, as the trailer does" do
@@ -84,7 +84,7 @@ describe "P5MIN" do
   let(:report){MMS.reports(P5MIN_ZIP).first}
 
   it "reads every table, with its version" do
-    _(report.tables.transform_values{|records| records.first.table.version}).must_equal('P5MIN.CASESOLUTION' => 2, 'P5MIN.LOCAL_PRICE' => 1, 'P5MIN.REGIONSOLUTION' => 10, 'P5MIN.INTERCONNECTORSOLN' => 4, 'P5MIN.CONSTRAINTSOLUTION' => 6)
+    _(report.tables.transform_values{|records| records.first.table.version}).must_equal({'P5MIN.CASESOLUTION' => 2, 'P5MIN.LOCAL_PRICE' => 1, 'P5MIN.REGIONSOLUTION' => 10, 'P5MIN.INTERCONNECTORSOLN' => 4, 'P5MIN.CONSTRAINTSOLUTION' => 6})
   end
 
   it "counts every row, as the trailer does" do
@@ -117,7 +117,7 @@ describe "PredispatchIS" do
   let(:report){MMS.reports(PREDISPATCHIS_ZIP).first}
 
   it "reads every table, with its version" do
-    _(report.tables.transform_values{|records| records.first.table.version}).must_equal('PREDISPATCH.CASE_SOLUTION' => 1, 'PREDISPATCH.LOCAL_PRICE' => 1, 'PREDISPATCH.REGION_PRICES' => 2, 'PREDISPATCH.REGION_SOLUTION' => 9, 'PREDISPATCH.INTERCONNECTOR_SOLN' => 3, 'PREDISPATCH.CONSTRAINT_SOLUTION' => 5)
+    _(report.tables.transform_values{|records| records.first.table.version}).must_equal({'PREDISPATCH.CASE_SOLUTION' => 1, 'PREDISPATCH.LOCAL_PRICE' => 1, 'PREDISPATCH.REGION_PRICES' => 2, 'PREDISPATCH.REGION_SOLUTION' => 9, 'PREDISPATCH.INTERCONNECTOR_SOLN' => 3, 'PREDISPATCH.CONSTRAINT_SOLUTION' => 5})
   end
 
   it "counts every row, as the trailer does" do

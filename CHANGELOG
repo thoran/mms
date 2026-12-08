@@ -2,107 +2,133 @@
 
 ## 20261210
 
-0.10.1: + PredispatchIS, untyped.
+0.10.2: ~ test/reports_test.rb: Ensure that the tests pass under Minitest 6.1.
 
-1. + test/fixtures/PUBLIC_PREDISPATCHIS_202610290200_20261029013208.zip: a trimmed PredispatchIS report.
-2. ~ test/reports_test.rb: + PredispatchIS.
+1. ~ test/reports_test.rb: Each Hash given to must_equal is in braces, Minitest 6.1 taking one without them as keywords, and so expecting nil.
+2. ~ CHANGELOG: The entries for 0.0.0 to 0.10.1 are corrected retrospectively, to say what each version changed; their commit messages and tags keep the old wording.
+3. ~ MMS::VERSION: /0.10.1/0.10.2/
+
+0.10.1: ~ test/reports_test.rb: + tests for PredispatchIS
+
+1. + test/fixtures/PUBLIC_PREDISPATCHIS_202610290200_20261029013208.zip: A trimmed PredispatchIS report.
+2. ~ test/reports_test.rb: + tests for PredispatchIS
 3. ~ test/helper.rb: + PREDISPATCHIS_ZIP
-4. ~ README.md: + PredispatchIS under Reports tested.
-5. ~ test/fixtures/README.md: + PredispatchIS.
+4. ~ README.md: PredispatchIS is among the reports tested.
+5. ~ test/fixtures/README.md: The PredispatchIS fixture is described.
 6. ~ TODO: Dropping the require of dsv from lib/mms.rb is listed.
 7. ~ MMS::VERSION: /0.10.0/0.10.1/
 
 ## 20261104
 
-0.10.0: + P5MIN, untyped.
+0.10.0: ~ test/reports_test.rb: + tests for P5MIN
 
-1. + test/fixtures/PUBLIC_P5MIN_202610290140_20261029013534.zip: a trimmed P5MIN report.
-2. ~ test/reports_test.rb: + P5MIN.
-3. ~ README.md: + P5MIN under Reports tested.
-4. ~ test/fixtures/README.md: + P5MIN.
+1. + test/fixtures/PUBLIC_P5MIN_202610290140_20261029013534.zip: A trimmed P5MIN report.
+2. ~ test/reports_test.rb: + tests for P5MIN
+3. ~ test/helper.rb: + P5MIN_ZIP
+4. ~ README.md: P5MIN is among the reports tested.
+5. ~ test/fixtures/README.md: The P5MIN fixture is described.
+6. ~ MMS::VERSION: /0.9.0/0.10.0/
 
-0.9.0: + Dispatch_SCADA, with MMS::DispatchUnitScada.
+0.9.0: + MMS::DispatchUnitScada, with Dispatch_SCADA tested.
 
 1. + MMS::DispatchUnitScada: DISPATCH.UNIT_SCADA.
-2. + test/fixtures/PUBLIC_DISPATCHSCADA_202610290140_0000000545423316.zip: a Dispatch_SCADA report, whole.
-3. ~ test/reports_test.rb: + Dispatch_SCADA.
-4. ~ README.md: + MMS::DispatchUnitScada; + Dispatch_SCADA under Reports tested.
-5. ~ test/fixtures/README.md: + Dispatch_SCADA.
+2. + test/fixtures/PUBLIC_DISPATCHSCADA_202610290140_0000000545423316.zip: A Dispatch_SCADA report, whole.
+3. ~ test/reports_test.rb: + tests for Dispatch_SCADA
+4. ~ test/helper.rb: + DISPATCHSCADA_ZIP
+5. ~ README.md: MMS::DispatchUnitScada is among the models, and Dispatch_SCADA among the reports tested.
+6. ~ test/fixtures/README.md: The Dispatch_SCADA fixture is described.
+7. ~ MMS::VERSION: /0.8.0/0.9.0/
 
-0.8.0: + TradingIS, with MMS::TradingPrice.
+0.8.0: + MMS::TradingPrice, with TradingIS tested.
 
 1. + MMS::TradingPrice: TRADING.PRICE.
-2. + test/fixtures/PUBLIC_TRADINGIS_202610290135_0000000545422686.zip: a trimmed TradingIS report.
-3. + test/reports_test.rb: TradingIS.
-4. ~ README.md: + MMS::TradingPrice; + Reports tested.
-5. ~ test/fixtures/README.md: + TradingIS.
+2. + test/fixtures/PUBLIC_TRADINGIS_202610290135_0000000545422686.zip: A trimmed TradingIS report.
+3. + test/reports_test.rb: Tests for TradingIS.
+4. ~ test/helper.rb: + TRADINGIS_ZIP
+5. ~ README.md: + Reports tested. MMS::TradingPrice is among the models.
+6. ~ test/fixtures/README.md: The TradingIS fixture is described.
+7. ~ MMS::VERSION: /0.7.0/0.8.0/
 
 0.7.0: + MMS::DispatchRegionSum.
 
 1. + MMS::DispatchRegionSum: DISPATCH.REGIONSUM.
-2. ~ test/mms_test.rb: + MMS::DispatchRegionSum.
-3. ~ README.md: + MMS::DispatchRegionSum.
+2. ~ test/mms_test.rb: + tests for MMS::DispatchRegionSum
+3. ~ README.md: MMS::DispatchRegionSum is among the models.
+4. ~ MMS::VERSION: /0.6.0/0.7.0/
 
-0.6.0: + Typed models: a table's columns typed by a model class, registered by the file's package and table name, with MMS::DispatchPrice.
+0.6.0: + Typed models: A table's columns typed by a model class, registered by the file's package and table name, with MMS::DispatchPrice.
 
-1. + MMS.registry, MMS.register, MMS.model_for: the model class for a table key, MMS::Record otherwise.
+1. + MMS.registry, MMS.register, MMS.model_for: The model class for a table key, MMS::Record otherwise.
 2. ~ MMS::Record: + .table, .field, .fields, .all; + #attributes; #inspect shows a model's typed fields.
 3. ~ MMS::Table: + #model; its records are instances of it.
 4. ~ MMS::Types: + .cast, .string, .integer, .float; an empty field is nil.
 5. + MMS::DispatchPrice: DISPATCH.PRICE.
-6. ~ test/mms_test.rb: + a typed table; + an untyped table.
-7. ~ README.md: + typed readers; + Models.
-8. ~ TODO: + more models; + BigDecimal prices.
+6. ~ mms.gemspec, mms.rb.gemspec: Their description says the records are typed.
+7. ~ test/mms_test.rb: + tests for a typed table and an untyped table
+8. ~ README.md: + Models. A model's typed readers are described.
+9. ~ TODO: More models, and BigDecimal prices, are listed.
+10. ~ MMS::VERSION: /0.5.0/0.6.0/
 
-0.5.0: + IO sources: an IO of a CSV, a zip, or a zip of zips.
+0.5.0: + IO sources: An IO of a CSV, a zip, or a zip of zips.
 
-1. ~ MMS::Source: + an IO, named for its path where it has one, and otherwise 'IO'.
-2. ~ test/mms_test.rb: + reading an IO.
-3. ~ README.md: + IO.
+1. ~ MMS::Source: An IO is read, named for its path where it has one, and otherwise 'IO'.
+2. ~ test/mms_test.rb: + tests for reading an IO
+3. ~ test/helper.rb: + require 'stringio'
+4. ~ README.md: + IO
+5. ~ MMS::VERSION: /0.4.0/0.5.0/
 
-0.4.0: + Zip of zips: each CSV in a zip within a zip read as a report, as in the daily archives.
+0.4.0: + Zip of zips: Each CSV in a zip within a zip is read as a report, as in the daily archives.
 
-1. ~ MMS::Source: a zip's entries read as sources in their turn.
-2. + test/fixtures/PUBLIC_DISPATCHIS_20261026_trimmed.zip.
-3. ~ test/mms_test.rb: + a zip of zips.
-4. ~ README.md: + a zip of zips.
-5. ~ test/fixtures/README.md: + the zip of zips.
+1. ~ MMS::Source: A zip's entries are read as sources in their turn.
+2. + test/fixtures/PUBLIC_DISPATCHIS_20261026_trimmed.zip: The first two zips of a day's DispatchIS archive, a zip of zips.
+3. ~ test/mms_test.rb: + tests for a zip of zips
+4. ~ test/helper.rb: + DAILY_ZIP
+5. ~ README.md: A zip of zips is among the sources.
+6. ~ test/fixtures/README.md: The zip of zips is described.
+7. ~ MMS::VERSION: /0.3.0/0.4.0/
 
-0.3.0: + Zip: a zip of CSVs, each read as a report.
+0.3.0: + Zip: A zip of CSVs, each read as a report.
 
-1. ~ MMS::Source: + a zip, known by its signature, its CSVs named for their entries.
-2. ~ mms.gemspec, mms.rb.gemspec: + rubyzip.
-3. + test/fixtures/PUBLIC_DISPATCHIS_202610281940_0000000545378883.zip.
-4. ~ test/mms_test.rb: + zipped.
-5. ~ README.md: + a zip of CSVs; + Limits.
-6. ~ test/fixtures/README.md: + the zipped CSV.
+1. ~ MMS::Source: A zip is read, known by its signature, its CSVs named for their entries.
+2. ~ mms.gemspec, mms.rb.gemspec: They depend on rubyzip.
+3. + test/fixtures/PUBLIC_DISPATCHIS_202610281940_0000000545378883.zip: The trimmed DispatchIS report, zipped.
+4. ~ test/mms_test.rb: + tests for a zip of CSVs
+5. ~ test/gemspec_test.rb: The dependency test expects rubyzip too.
+6. ~ test/helper.rb: + FIVE_MINUTE_ZIP
+7. ~ README.md: /Memory/Limits/. A zip of CSVs is among the sources.
+8. ~ test/fixtures/README.md: The zipped CSV is described.
+9. ~ MMS::VERSION: /0.2.0/0.3.0/
 
-0.2.0: + MMS.reports: each CSV as a report, with its header and row count.
+0.2.0: + MMS.reports: Each CSV as a report, with its header and row count.
 
-1. + MMS.reports.
-2. ~ MMS::Report: + Enumerable; + #name, #header, #row_count, #tables, #[].
-3. + MMS::Header: the first C row.
-4. + MMS::Types.time: market time, AEST.
-5. ~ MMS::Source: each CSV named, as its path.
-6. ~ test/mms_test.rb: + MMS::Report.
-7. ~ README.md: + Reports.
-8. ~ TODO: + the header's last two fields.
+1. + MMS.reports
+2. ~ MMS::Report: + Enumerable; + #name, #header, #row_count, #tables, #[]
+3. + MMS::Header: The first C row.
+4. + MMS::Types.time: Market time, AEST.
+5. ~ MMS::Source: Each CSV is named, as its path.
+6. ~ test/mms_test.rb: + tests for MMS::Report
+7. ~ test/helper.rb: + market_time()
+8. ~ README.md: + Reports
+9. ~ TODO: The header's last two fields are listed.
+10. ~ MMS::VERSION: /0.1.0/0.2.0/
 
-0.1.0: + Format checks: the trailer's row count, the table in force, and the row type.
+0.1.0: + Format checks: The trailer's row count, the table in force, and the row type.
 
-1. + MMS::FormatError, MMS::RowCountMismatch.
-2. ~ MMS::Report#each: + the trailer's count checked against the rows read; + a D row checked against the table in force; + a row of an unknown type raises.
-3. ~ test/mms_test.rb: + a malformed file.
-4. ~ README.md: + Checks.
+1. + MMS::FormatError, MMS::RowCountMismatch
+2. ~ MMS::Report#each: The trailer's count is checked against the rows read, a D row against the table in force, and a row of an unknown type raises.
+3. ~ test/mms_test.rb: + tests for a malformed file
+4. ~ test/helper.rb: + require 'tmpdir'
+5. ~ README.md: + Checks; /Limits/Memory/
+6. ~ MMS::VERSION: /0.0.0/0.1.0/
 
 ## 20261028
 
 0.0.0: Read AEMO's MMS C/I/D CSV files into records by table.
 
-1. + MMS.each (foreach), MMS.tables (read): a CSV's records one at a time, or gathered by table.
-2. + MMS::Source: a CSV file, as its text.
-3. + MMS::Report: one CSV, read with DSV, its rows dispatched on their type.
-4. + MMS::Table: an I row's package, name, version and columns.
-5. + MMS::Record: a D row, every column by name as a String.
-6. + test/fixtures: a trimmed DispatchIS report.
-7. + .gitattributes: the fixtures kept as published, CRLF included.
+1. + MMS.each (foreach), MMS.tables (read): A CSV's records one at a time, or gathered by table.
+2. + MMS::Source: A CSV file, as its text.
+3. + MMS::Report: One CSV, read with DSV, its rows dispatched on their type.
+4. + MMS::Table: An I row's package, name, version and columns.
+5. + MMS::Record: A D row, every column by name as a String.
+6. + test/fixtures: A trimmed DispatchIS report.
+7. + .gitattributes: The fixtures are kept as published, CRLF included.
