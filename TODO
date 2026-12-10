@@ -1,8 +1,7 @@
 # TODO
 
-1. Fetching from NEMWEB, with http.rb, here or in a gem of its own.
-2. Encoding: text is taken as UTF-8, NEMWEB's files having been ASCII so far.
-3. The header's last two fields: what they are.
-4. More models, from the MMS Data Model report.
-5. Prices as BigDecimal rather than Float, if what's built on this wants exact sums.
-6. Drop require 'dsv' from lib/mms.rb: lib/MMS/Report.rb, which uses DSV, requires it itself.
+1. Encoding: text is taken as UTF-8, NEMWEB's files having been ASCII so far.
+2. The header's last two fields: what they are.
+3. More models, from the MMS Data Model report.
+4. Prices as BigDecimal rather than Float, if what's built on this wants exact sums.
+5. Drop require 'dsv' from lib/mms.rb: lib/MMS/Report.rb, which uses DSV, requires it itself.

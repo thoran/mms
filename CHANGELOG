@@ -2,6 +2,14 @@
 
 ## 20261210
 
+0.10.3: + PROPOSED.md.
+
+1. + PROPOSED.md: How streaming might go, and raising the dsv requirement.
+2. ~ README.md: /Streaming/One at a time/, MMS.each reading the whole file first. Limits says that streaming waits until a file to be read is too large to read whole.
+3. ~ TODO: Fetching from NEMWEB is dropped.
+4. ~ mms.gemspec, mms.rb.gemspec: TODO is no longer listed, so it does not ship with the gem.
+5. ~ MMS::VERSION: /0.10.2/0.10.3/
+
 0.10.2: ~ test/reports_test.rb: Ensure that the tests pass under Minitest 6.1.
 
 1. ~ test/reports_test.rb: Each Hash given to must_equal is in braces, Minitest 6.1 taking one without them as keywords, and so expecting nil.

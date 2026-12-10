@@ -37,7 +37,6 @@ Gem::Specification.new do |spec|
     'LICENSE',
     'Rakefile',
     'README.md',
-    'TODO',
   ].flatten
 
   spec.dependencies = [

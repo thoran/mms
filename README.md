@@ -25,7 +25,7 @@ A file's package and table name aren't always the Data Model's name for the tabl
 
 ## Usage
 
-### Streaming
+### One at a time
 
 Every record in a CSV, one at a time:
 
@@ -134,7 +134,7 @@ Each is tested against a published file, most of them trimmed.
 
 ### Limits
 
-- A file or IO is read whole into memory before its first record is yielded, and so is each CSV in a zip.
+- A file or IO is read whole into memory before its first record is yielded, and so is each CSV in a zip. Streaming waits until a file to be read is too large to read whole.
 
 
 ## License
