@@ -2,6 +2,19 @@
 
 ## 20261210
 
+0.12.0: ~ MMS::DispatchPrice, MMS::TradingPrice: Prices are read as BigDecimal, so as sums of them are exact.
+
+1. + MMS::Types.decimal
+2. ~ MMS::DispatchPrice, MMS::TradingPrice: Their rrp, eep and rop are :decimal.
+3. ~ lib/mms.rb: - require 'dsv', which lib/MMS/Report.rb requires itself.
+4. ~ mms.gemspec, mms.rb.gemspec: + bigdecimal
+5. ~ test/mms_test.rb: + tests for MMS::Types.decimal. The prices expected are BigDecimals.
+6. ~ test/reports_test.rb: The prices expected are BigDecimals, and a TradingPrice's rrp must be one.
+7. ~ test/gemspec_test.rb: The dependency test expects bigdecimal too.
+8. ~ README.md: Prices are BigDecimal, and the examples print them so.
+9. ~ TODO: BigDecimal prices and dropping the require of dsv are dropped, being done.
+10. ~ MMS::VERSION: /0.11.0/0.12.0/
+
 0.11.0: + MMS::DispatchLoad
 
 1. + MMS::DispatchLoad: DISPATCH.UNIT_SOLUTION, the Data Model's DISPATCHLOAD.

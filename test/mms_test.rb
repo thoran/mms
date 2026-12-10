@@ -84,7 +84,8 @@ describe MMS do
 
     it "types its named fields" do
       _(nsw1_price.region_id).must_equal('NSW1')
-      _(nsw1_price.rrp).must_equal(116.212)
+      _(nsw1_price.rrp).must_equal(BigDecimal('116.212'))
+      _(nsw1_price.rrp).must_be_instance_of(BigDecimal)
       _(nsw1_price.run_no).must_equal(1)
       _(nsw1_price.dispatch_interval).must_equal(20261028188)
       _(nsw1_price.price_status).must_equal('FIRM')
@@ -97,11 +98,16 @@ describe MMS do
 
     it "reads an empty field as nil" do
       _(MMS::Types.cast(:float, '')).must_be_nil
+      _(MMS::Types.cast(:decimal, '')).must_be_nil
+    end
+
+    it "reads a decimal exactly, so as sums of them are exact" do
+      _(MMS::Types.cast(:decimal, '0.1') + MMS::Types.cast(:decimal, '0.2')).must_equal(BigDecimal('0.3'))
     end
 
     it "lists its typed fields as attributes" do
       _(nsw1_price.attributes).must_include(:rrp)
-      _(nsw1_price.attributes[:rrp]).must_equal(116.212)
+      _(nsw1_price.attributes[:rrp]).must_equal(BigDecimal('116.212'))
     end
 
     it "gathers its records from a source" do

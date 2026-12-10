@@ -28,14 +28,15 @@ describe "TradingIS" do
   it "types a TradingPrice's fields" do
     _(sa1_price.settlement_date).must_equal(market_time(2026, 10, 29, 1, 35, 0))
     _(sa1_price.period_id).must_equal(19)
-    _(sa1_price.rrp).must_equal(121.45)
+    _(sa1_price.rrp).must_equal(BigDecimal('121.45'))
+    _(sa1_price.rrp).must_be_instance_of(BigDecimal)
     _(sa1_price.invalid_flag).must_equal('0')
     _(sa1_price.price_status).must_equal('FIRM')
     _(sa1_price['LOWERREGRRP']).must_equal('0.37')
   end
 
   it "gathers TradingPrices from a source" do
-    _(MMS::TradingPrice.all(TRADINGIS_ZIP).collect(&:rrp)).must_equal([121.45, 123.99, 118.39, 106.46, 115.93])
+    _(MMS::TradingPrice.all(TRADINGIS_ZIP).collect(&:rrp)).must_equal(['121.45', '123.99', '118.39', '106.46', '115.93'].collect{|price| BigDecimal(price)})
   end
 
   it "leaves TRADING.INTERCONNECTORRES untyped" do

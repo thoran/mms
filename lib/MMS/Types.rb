@@ -1,6 +1,8 @@
 # MMS/Types.rb
 # MMS::Types
 
+require 'bigdecimal'
+
 class MMS
   # A field's String as the type its table's definition names; an empty field is nil, whatever the type.
   module Types
@@ -23,6 +25,10 @@ class MMS
 
       def float(value)
         Float(value)
+      end
+
+      def decimal(value)
+        BigDecimal(value)
       end
 
       # 'YYYY/MM/DD HH:MM:SS', taken apart by position rather than by Time.strptime, which is several times slower.

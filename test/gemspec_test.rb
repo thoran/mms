@@ -26,8 +26,8 @@ require_relative './helper'
       _(spec.files).must_include('test/fixtures/PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV')
     end
 
-    it "depends on dsv and rubyzip" do
-      _(spec.runtime_dependencies.collect(&:name)).must_equal(['dsv', 'rubyzip'])
+    it "depends on bigdecimal, dsv and rubyzip" do
+      _(spec.runtime_dependencies.collect(&:name)).must_equal(['bigdecimal', 'dsv', 'rubyzip'])
     end
   end
 end

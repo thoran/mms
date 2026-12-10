@@ -10,10 +10,10 @@ class MMS
     field :run_no, 'RUNNO', :integer
     field :region_id, 'REGIONID', :string
     field :period_id, 'PERIODID', :integer
-    field :rrp, 'RRP', :float
-    field :eep, 'EEP', :float
+    field :rrp, 'RRP', :decimal
+    field :eep, 'EEP', :decimal
     field :invalid_flag, 'INVALIDFLAG', :string
-    field :rop, 'ROP', :float
+    field :rop, 'ROP', :decimal
     field :price_status, 'PRICE_STATUS', :string
     field :last_changed, 'LASTCHANGED', :time
   end

@@ -3,8 +3,6 @@
 
 # Description: Read AEMO's MMS C/I/D CSV files, as published on NEMWEB, zipped or not, into records typed by table.
 
-require 'dsv'
-
 require_relative './MMS/VERSION'
 require_relative './MMS/FormatError'
 require_relative './MMS/Types'

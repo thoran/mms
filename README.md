@@ -33,7 +33,7 @@ Every record in a CSV, one at a time:
 require 'mms'
 
 MMS.each('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV') do |record|
-  puts "#{record.region_id} #{record.rrp}" if record.is_a?(MMS::DispatchPrice)
+  puts "#{record.region_id} #{record.rrp.to_s('F')}" if record.is_a?(MMS::DispatchPrice)
 end
 ```
 
@@ -50,7 +50,7 @@ A D row before any I row, a D row of a table other than the one in force, and a 
 ```ruby
 tables = MMS.tables('PUBLIC_DISPATCHIS_202610281940_0000000545378883.CSV')
 tables.keys  # => ["DISPATCH.CASE_SOLUTION", "DISPATCH.LOCAL_PRICE", "DISPATCH.PRICE", ...]
-tables['DISPATCH.PRICE'].first.rrp  # => 116.212
+tables['DISPATCH.PRICE'].first.rrp  # => 0.116212e3
 ```
 
 A model gathers its own table:
@@ -91,7 +91,7 @@ A table with a model has readers for the columns it names, typed:
 ```ruby
 price.settlement_date  # => 2026-10-28 19:40:00 +1000
 price.region_id        # => "NSW1"
-price.rrp              # => 116.212
+price.rrp              # => 0.116212e3
 price.attributes       # => {settlement_date: ..., run_no: 1, region_id: "NSW1", ...}
 ```
 
@@ -107,7 +107,7 @@ price.table.version    # => 5
 
 Any table without a model is read the same way, as an `MMS::Record`.
 
-Times are market time, AEST (+10:00), which has no daylight saving. An empty field is `nil` through a typed reader and `""` raw.
+Times are market time, AEST (+10:00), which has no daylight saving. Prices are BigDecimal, so as sums of them are exact; `to_s('F')` prints one as a plain decimal. An empty field is `nil` through a typed reader and `""` raw.
 
 ### Models
 

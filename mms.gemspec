@@ -40,6 +40,7 @@ Gem::Specification.new do |spec|
   ].flatten
 
   spec.dependencies = [
+    ['bigdecimal', '>= 3.1'],
     ['dsv', '~> 0.12'],
     ['rubyzip', '~> 3.0'],
   ]

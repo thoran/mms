@@ -11,9 +11,9 @@ class MMS
     field :region_id, 'REGIONID', :string
     field :dispatch_interval, 'DISPATCHINTERVAL', :integer
     field :intervention, 'INTERVENTION', :integer
-    field :rrp, 'RRP', :float
-    field :eep, 'EEP', :float
-    field :rop, 'ROP', :float
+    field :rrp, 'RRP', :decimal
+    field :eep, 'EEP', :decimal
+    field :rop, 'ROP', :decimal
     field :apc_flag, 'APCFLAG', :integer
     field :market_suspended_flag, 'MARKETSUSPENDEDFLAG', :integer
     field :price_status, 'PRICE_STATUS', :string
