@@ -1,5 +1,15 @@
 # mms/CHANGELOG
 
+## 20261214
+
+0.12.1: Tests run with warnings on.
+
+1. ~ Rakefile: - t.warning = false
+2. ~ test/gemspec_test.rb: Only mms.gemspec is loaded, and mms.rb.gemspec is compared with it as text. Loading both defined their Gem::Specification methods twice, which warned.
+3. ~ PROPOSED.md: /Reading whole files/Reading in bounded memory/, with what is undecided in it.
+4. ~ MMS::VERSION: /0.12.0/0.12.1/
+
+
 ## 20261210
 
 0.12.0: ~ MMS::DispatchPrice, MMS::TradingPrice: Prices are read as BigDecimal, so as sums of them are exact.
